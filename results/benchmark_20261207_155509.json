@@ -1,0 +1,460 @@
+{
+  "environment": {
+    "date": "2026-12-07T15:55:09",
+    "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "device_model": null,
+    "cpu_count_logical": 8,
+    "cpu_governor": null,
+    "jetson_power_mode": null,
+    "python": "3.15.0",
+    "cryptography": "50.0.2",
+    "liboqs": "0.16.0",
+    "liboqs_python": "0.16.0.2",
+    "settings": {
+      "iters": 10000,
+      "warmup": 1000,
+      "throughput_seconds": 10,
+      "cpm_bytes": 300,
+      "cert_metadata_bytes": 100,
+      "rate_hz": 10,
+      "seconds_in_range": 60,
+      "pseudonym_lifetime_s": 300
+    }
+  },
+  "results": {
+    "ECDSA-P256": {
+      "latency": {
+        "sign": {
+          "median_us": 22.167,
+          "p99_us": 156.625
+        },
+        "verify": {
+          "median_us": 72.208,
+          "p99_us": 387.833
+        },
+        "verify-2": {
+          "median_us": 139.1045,
+          "p99_us": 290.5
+        },
+        "verify-3": {
+          "median_us": 208.917,
+          "p99_us": 639.792
+        }
+      },
+      "throughput": {
+        "verify": {
+          "single_core_per_s": 14011.774544783368,
+          "all_core_per_s": 66207.72748109305
+        },
+        "verify-2": {
+          "single_core_per_s": 6863.66347981854,
+          "all_core_per_s": 33631.80776572591
+        }
+      },
+      "sizes": {
+        "public_key_bytes": 65,
+        "signature_bytes": 72,
+        "certificate_bytes": 241,
+        "message_bytes": 300,
+        "full_message_bytes": 854
+      },
+      "V_over_R": {
+        "single_core_per_s": [
+          {
+            "N": 25,
+            "R_msg_per_sec": 250,
+            "events_per_sec": 0.5,
+            "V_over_R": 55.93060116547987
+          },
+          {
+            "N": 50,
+            "R_msg_per_sec": 500,
+            "events_per_sec": 1.0,
+            "V_over_R": 27.965300582739935
+          },
+          {
+            "N": 100,
+            "R_msg_per_sec": 1000,
+            "events_per_sec": 2.0,
+            "V_over_R": 13.982650291369968
+          },
+          {
+            "N": 200,
+            "R_msg_per_sec": 2000,
+            "events_per_sec": 4.0,
+            "V_over_R": 6.991325145684984
+          },
+          {
+            "N": 400,
+            "R_msg_per_sec": 4000,
+            "events_per_sec": 8.0,
+            "V_over_R": 3.495662572842492
+          }
+        ],
+        "all_core_per_s": [
+          {
+            "N": 25,
+            "R_msg_per_sec": 250,
+            "events_per_sec": 0.5,
+            "V_over_R": 264.31886904229077
+          },
+          {
+            "N": 50,
+            "R_msg_per_sec": 500,
+            "events_per_sec": 1.0,
+            "V_over_R": 132.15943452114539
+          },
+          {
+            "N": 100,
+            "R_msg_per_sec": 1000,
+            "events_per_sec": 2.0,
+            "V_over_R": 66.07971726057269
+          },
+          {
+            "N": 200,
+            "R_msg_per_sec": 2000,
+            "events_per_sec": 4.0,
+            "V_over_R": 33.039858630286346
+          },
+          {
+            "N": 400,
+            "R_msg_per_sec": 4000,
+            "events_per_sec": 8.0,
+            "V_over_R": 16.519929315143173
+          }
+        ]
+      }
+    },
+    "ML-DSA-44": {
+      "latency": {
+        "sign": {
+          "median_us": 60.875,
+          "p99_us": 212.542
+        },
+        "verify": {
+          "median_us": 30.5,
+          "p99_us": 40.291
+        },
+        "verify-2": {
+          "median_us": 63.375,
+          "p99_us": 178.416
+        },
+        "verify-3": {
+          "median_us": 95.791,
+          "p99_us": 108.666
+        }
+      },
+      "throughput": {
+        "verify": {
+          "single_core_per_s": 31932.92988168512,
+          "all_core_per_s": 155421.1091978654
+        },
+        "verify-2": {
+          "single_core_per_s": 15282.542244226688,
+          "all_core_per_s": 74050.20024394015
+        }
+      },
+      "sizes": {
+        "public_key_bytes": 1312,
+        "signature_bytes": 2420,
+        "certificate_bytes": 3837,
+        "message_bytes": 300,
+        "full_message_bytes": 10394
+      },
+      "V_over_R": {
+        "single_core_per_s": [
+          {
+            "N": 25,
+            "R_msg_per_sec": 250,
+            "events_per_sec": 0.5,
+            "V_over_R": 127.4539963036686
+          },
+          {
+            "N": 50,
+            "R_msg_per_sec": 500,
+            "events_per_sec": 1.0,
+            "V_over_R": 63.7269981518343
+          },
+          {
+            "N": 100,
+            "R_msg_per_sec": 1000,
+            "events_per_sec": 2.0,
+            "V_over_R": 31.86349907591715
+          },
+          {
+            "N": 200,
+            "R_msg_per_sec": 2000,
+            "events_per_sec": 4.0,
+            "V_over_R": 15.931749537958575
+          },
+          {
+            "N": 400,
+            "R_msg_per_sec": 4000,
+            "events_per_sec": 8.0,
+            "V_over_R": 7.965874768979288
+          }
+        ],
+        "all_core_per_s": [
+          {
+            "N": 25,
+            "R_msg_per_sec": 250,
+            "events_per_sec": 0.5,
+            "V_over_R": 620.3211428349418
+          },
+          {
+            "N": 50,
+            "R_msg_per_sec": 500,
+            "events_per_sec": 1.0,
+            "V_over_R": 310.1605714174709
+          },
+          {
+            "N": 100,
+            "R_msg_per_sec": 1000,
+            "events_per_sec": 2.0,
+            "V_over_R": 155.08028570873546
+          },
+          {
+            "N": 200,
+            "R_msg_per_sec": 2000,
+            "events_per_sec": 4.0,
+            "V_over_R": 77.54014285436773
+          },
+          {
+            "N": 400,
+            "R_msg_per_sec": 4000,
+            "events_per_sec": 8.0,
+            "V_over_R": 38.770071427183865
+          }
+        ]
+      }
+    },
+    "ML-DSA-65": {
+      "latency": {
+        "sign": {
+          "median_us": 96.8335,
+          "p99_us": 316.708
+        },
+        "verify": {
+          "median_us": 50.416,
+          "p99_us": 63.125
+        },
+        "verify-2": {
+          "median_us": 104.083,
+          "p99_us": 124.875
+        },
+        "verify-3": {
+          "median_us": 157.708,
+          "p99_us": 181.833
+        }
+      },
+      "throughput": {
+        "verify": {
+          "single_core_per_s": 19319.029968489143,
+          "all_core_per_s": 91460.80692081021
+        },
+        "verify-2": {
+          "single_core_per_s": 9435.55687195449,
+          "all_core_per_s": 44060.99920116485
+        }
+      },
+      "sizes": {
+        "public_key_bytes": 1952,
+        "signature_bytes": 3309,
+        "certificate_bytes": 5366,
+        "message_bytes": 300,
+        "full_message_bytes": 14341
+      },
+      "V_over_R": {
+        "single_core_per_s": [
+          {
+            "N": 25,
+            "R_msg_per_sec": 250,
+            "events_per_sec": 0.5,
+            "V_over_R": 77.11456930911754
+          },
+          {
+            "N": 50,
+            "R_msg_per_sec": 500,
+            "events_per_sec": 1.0,
+            "V_over_R": 38.55728465455877
+          },
+          {
+            "N": 100,
+            "R_msg_per_sec": 1000,
+            "events_per_sec": 2.0,
+            "V_over_R": 19.278642327279385
+          },
+          {
+            "N": 200,
+            "R_msg_per_sec": 2000,
+            "events_per_sec": 4.0,
+            "V_over_R": 9.639321163639693
+          },
+          {
+            "N": 400,
+            "R_msg_per_sec": 4000,
+            "events_per_sec": 8.0,
+            "V_over_R": 4.819660581819846
+          }
+        ],
+        "all_core_per_s": [
+          {
+            "N": 25,
+            "R_msg_per_sec": 250,
+            "events_per_sec": 0.5,
+            "V_over_R": 365.0577861732936
+          },
+          {
+            "N": 50,
+            "R_msg_per_sec": 500,
+            "events_per_sec": 1.0,
+            "V_over_R": 182.5288930866468
+          },
+          {
+            "N": 100,
+            "R_msg_per_sec": 1000,
+            "events_per_sec": 2.0,
+            "V_over_R": 91.2644465433234
+          },
+          {
+            "N": 200,
+            "R_msg_per_sec": 2000,
+            "events_per_sec": 4.0,
+            "V_over_R": 45.6322232716617
+          },
+          {
+            "N": 400,
+            "R_msg_per_sec": 4000,
+            "events_per_sec": 8.0,
+            "V_over_R": 22.81611163583085
+          }
+        ]
+      }
+    },
+    "Falcon-512": {
+      "latency": {
+        "sign": {
+          "median_us": 158.125,
+          "p99_us": 178.709
+        },
+        "verify": {
+          "median_us": 26.292,
+          "p99_us": 32.792
+        },
+        "verify-2": {
+          "median_us": 53.917,
+          "p99_us": 158.334
+        },
+        "verify-3": {
+          "median_us": 81.541,
+          "p99_us": 95.166
+        }
+      },
+      "throughput": {
+        "verify": {
+          "single_core_per_s": 37686.12902186919,
+          "all_core_per_s": 173119.27527503332
+        },
+        "verify-2": {
+          "single_core_per_s": 18034.85784351372,
+          "all_core_per_s": 84451.01025116305
+        }
+      },
+      "sizes": {
+        "public_key_bytes": 897,
+        "signature_bytes": 658,
+        "certificate_bytes": 1656,
+        "message_bytes": 300,
+        "full_message_bytes": 4270
+      },
+      "V_over_R": {
+        "single_core_per_s": [
+          {
+            "N": 25,
+            "R_msg_per_sec": 250,
+            "events_per_sec": 0.5,
+            "V_over_R": 150.41671979696682
+          },
+          {
+            "N": 50,
+            "R_msg_per_sec": 500,
+            "events_per_sec": 1.0,
+            "V_over_R": 75.20835989848341
+          },
+          {
+            "N": 100,
+            "R_msg_per_sec": 1000,
+            "events_per_sec": 2.0,
+            "V_over_R": 37.604179949241704
+          },
+          {
+            "N": 200,
+            "R_msg_per_sec": 2000,
+            "events_per_sec": 4.0,
+            "V_over_R": 18.802089974620852
+          },
+          {
+            "N": 400,
+            "R_msg_per_sec": 4000,
+            "events_per_sec": 8.0,
+            "V_over_R": 9.401044987310426
+          }
+        ],
+        "all_core_per_s": [
+          {
+            "N": 25,
+            "R_msg_per_sec": 250,
+            "events_per_sec": 0.5,
+            "V_over_R": 691.0260330961215
+          },
+          {
+            "N": 50,
+            "R_msg_per_sec": 500,
+            "events_per_sec": 1.0,
+            "V_over_R": 345.51301654806076
+          },
+          {
+            "N": 100,
+            "R_msg_per_sec": 1000,
+            "events_per_sec": 2.0,
+            "V_over_R": 172.75650827403038
+          },
+          {
+            "N": 200,
+            "R_msg_per_sec": 2000,
+            "events_per_sec": 4.0,
+            "V_over_R": 86.37825413701519
+          },
+          {
+            "N": 400,
+            "R_msg_per_sec": 4000,
+            "events_per_sec": 8.0,
+            "V_over_R": 43.189127068507595
+          }
+        ]
+      }
+    },
+    "ML-KEM-768": {
+      "latency": {
+        "keygen": {
+          "median_us": 14.375,
+          "p99_us": 21.5
+        },
+        "encap": {
+          "median_us": 16.666,
+          "p99_us": 20.584
+        },
+        "decap": {
+          "median_us": 18.291,
+          "p99_us": 22.0
+        }
+      },
+      "sizes": {
+        "public_key_bytes": 1184,
+        "ciphertext_bytes": 1088,
+        "shared_secret_bytes": 32
+      }
+    }
+  }
+}
