@@ -1,4 +1,4 @@
-'''
+"""
 Lylah Clark 12/07
 
 Python Benchmarking for the following operations:
@@ -15,9 +15,7 @@ The code measures:
     R is the messages per second, N vehicles x 10Hz, where new senders and pseudonym changes
     cost a chain 2 (CA) check instead
 3) the byte size of certificates, signatures, and keys.
-
-
-'''
+"""
 
 from shutil import which
 import gc, json, math, multiprocessing, os, platform, random, statistics
