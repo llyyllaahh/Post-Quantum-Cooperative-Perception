@@ -74,7 +74,7 @@ def benchmark(fn, iters=iters, warmup=warmup):
     times.sort()
     median = statistics.median(times)
     p99 = times[math.ceil(0.99 * iters) - 1]
-    return {"median_us": median / 1000, 'p99_us': p99/1000}
+    return {"median_us": median / 1000, 'p99_us': p99/1000, "mean_us": statistics.fmean(times) / 1000}
 
 def throughput(fn, seconds=throughput_secs):
     # See how many times we can call fn in given seconds
@@ -87,21 +87,20 @@ def throughput(fn, seconds=throughput_secs):
     return count / (time.perf_counter() - start)
 
 '''Adapting the signatures so they can all be used together'''
-
 def make_sig_scheme(name, stack):
     if name == "ECDSA-P256":
         alg = ec.ECDSA(hashes.SHA256())
         curve = ec.SECP256R1()
 
         def new_signer():
-            key = ec.generate_private_key(curve)
-            pub = key.public_key().public_bytes(Encoding.X962, PublicFormat.UncompressedPoint)
+            key = ec.generate_private_key(curve) #generate the private key
+            pub = key.public_key().public_bytes(Encoding.X962, PublicFormat.UncompressedPoint) #extract public key as plain bytes
             return pub, lambda data: key.sign(data, alg)
 
         def verify(data, signature, pub):
         # Turning the public key bytes into a public key object, like liboqs does, so we can use the same verify function for all signature schemes
             try:
-                ec.EllipticCurvePublicKey.from_encoded_point(curve, pub).verify(signature, data, alg)
+                ec.EllipticCurvePublicKey.from_encoded_point(curve, pub).verify(signature, data, alg) #turn public key bytes into key object, and the checks the signature
                 return True
             except InvalidSignature:
                 return False
@@ -167,6 +166,7 @@ def build_sig_ops(name, message, stack):
     def chain_1():
         # just have to check the message signature 
         must_verify(verify, message, msg_sig, cached_leaf_pub, "Message")
+        
     for check in (chain_3, chain_2, chain_1):
         check()
     ops = {
@@ -247,6 +247,15 @@ def read_first_line(path):
         return Path(path).read_text().strip("\x00\n ")
     except OSError:
         return None
+
+def available_cpu_count():
+    if hasattr(os, "sched_getaffinity"):
+        return len(os.sched_getaffinity(0))
+    cpu_count = os.cpu_count()
+    if cpu_count is None:
+        raise RuntimeError("Unable to determine the available CPU count")
+    return cpu_count
+
 def run_cmd(cmd):
     try:
         return subprocess.run(cmd, capture_output=True, text=True, timeout=10).stdout.strip()
@@ -265,6 +274,7 @@ def environment_info():
         "cryptography": cryptography.__version__,
         "liboqs": oqs.oqs_version() if hasattr(oqs, "oqs_version") else None,
         "liboqs_python": oqs.oqs_python_version() if hasattr(oqs, "oqs_python_version") else None,
+        "cpu_affinity": sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None,
         "settings": {
             "iters": iters, "warmup": warmup, "throughput_seconds": throughput_secs,
             "cpm_bytes": CPM_bytes, "cert_metadata_bytes": cert_bytes,
@@ -283,7 +293,7 @@ def save_json(results):
 """Running everything!"""
 def run_benchmarks(schemes=sig_schemes, iters=iters, warmup=warmup, seconds=throughput_secs):
     message = random.Random(0).randbytes(CPM_bytes)
-    all_cores = os.cpu_count()
+    all_cores = available_cpu_count()
     results = {}
 
     for name in schemes:
@@ -296,7 +306,7 @@ def run_benchmarks(schemes=sig_schemes, iters=iters, warmup=warmup, seconds=thro
         for op in ("verify", "verify-2"):
             v[op] = {
                 "single_core_per_s": measure_v(name, op, message, 1, seconds),
-                "all_core_per_s": measure_v(name, op, message, all_cores, seconds),
+                "all_core_per_s": measure_v(name, op, message, all_cores, seconds) if all_cores > 1 else None,
             }
         vr = {
             which: [v_over_r(v["verify"][which], v["verify-2"][which], n) for n in N]
@@ -329,7 +339,7 @@ def print_results(results):
 
     print("\nV/R  (>= 1 keeps up)")
     for scheme, data in results.items():
-        for which, rows in data.get("v_over_r", {}).items():
+        for which, rows in data.get("V_over_R", {}).items():
             line = "  ".join(f"N={r['N']}: {r['V_over_R']:.2f}" for r in rows)
             print(f"  {scheme:<12} {which:<18} {line}")
 
