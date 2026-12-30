@@ -34,8 +34,8 @@ from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 iters = 10000 # timed runs per operation
 warmup = 1000 # warmup runs per operation
 throughput_secs = 10 # seconds to measure throughput
-CPM_bytes = 300 # size of fake CPM
-cert_bytes = 100 # size of fake certificate -- realistic size??
+CPM_bytes = 1120 # size of fake CPM
+cert_bytes = 100 # size of fake certificate -- realistic size
 
 N = [25, 50, 100, 200, 400] # Number of vehicles
 R = 10 # 10 messages per second per vehicle
@@ -96,14 +96,16 @@ def make_sig_scheme(name, stack):
             pub = key.public_key().public_bytes(Encoding.X962, PublicFormat.UncompressedPoint) #extract public key as plain bytes
             return pub, lambda data: key.sign(data, alg)
 
+        def prepare_public_key(pub):
+            return ec.EllipticCurvePublicKey.from_encoded_point(curve, pub)
+
         def verify(data, signature, pub):
-        # Turning the public key bytes into a public key object, like liboqs does, so we can use the same verify function for all signature schemes
             try:
-                ec.EllipticCurvePublicKey.from_encoded_point(curve, pub).verify(signature, data, alg) #turn public key bytes into key object, and the checks the signature
+                pub.verify(signature, data, alg)
                 return True
             except InvalidSignature:
                 return False
-        return new_signer, verify
+        return new_signer, prepare_public_key, verify
     
     if name not in oqs.get_enabled_sig_mechanisms():
         raise ValueError(f"{name} is not enabled in the installed liboqs")
@@ -113,7 +115,7 @@ def make_sig_scheme(name, stack):
         signer = stack.enter_context(oqs.Signature(name)) # each signer holds its own secret key
         return signer.generate_keypair(), signer.sign
 
-    return new_signer, verifier.verify # oqs verify(message, signature, public_key) returns True or False
+    return new_signer, lambda pub: pub, verifier.verify # oqs verify(message, signature, public_key) returns True or False
 
 def must_verify(verify, data, signature, pub, description):
     if not verify(data, signature, pub):
@@ -133,10 +135,11 @@ def parse_cert(cert, identity):
 
 def build_sig_ops(name, message, stack):
     # return (operations, sizes)
-    new_signer, verify = make_sig_scheme(name, stack)
+    new_signer, prepare_public_key, verify = make_sig_scheme(name, stack)
     root_pub, root_sign = new_signer()
     ca_pub, ca_sign = new_signer()
     leaf_pub, leaf_sign = new_signer()
+    root_pub = prepare_public_key(root_pub)
 
     ca_cert = make_cert(b"ca", ca_pub)
     leaf_cert = make_cert(b"leaf", leaf_pub)
@@ -145,20 +148,20 @@ def build_sig_ops(name, message, stack):
     msg_sig = leaf_sign(message) # leaf signs the CPM
 
     #keys we would already hold if the certificates were cached
-    cached_ca_pub = parse_cert(ca_cert, b"ca")
-    cached_leaf_pub = parse_cert(leaf_cert, b"leaf")
+    cached_ca_pub = prepare_public_key(parse_cert(ca_cert, b"ca"))
+    cached_leaf_pub = prepare_public_key(parse_cert(leaf_cert, b"leaf"))
 
     def chain_3():
         # when nothing is cached so we have to verify the whole chain
-        ca_key = parse_cert(ca_cert, b"ca")
+        ca_key = prepare_public_key(parse_cert(ca_cert, b"ca"))
         must_verify(verify, ca_cert, ca_sig, root_pub, "CA certificate")
-        leaf_key = parse_cert(leaf_cert, b"leaf")
+        leaf_key = prepare_public_key(parse_cert(leaf_cert, b"leaf"))
         must_verify(verify, leaf_cert, leaf_sig, ca_key, "Leaf certificate")
         must_verify(verify, message, msg_sig, leaf_key, "Message")
 
     def chain_2():
         # only the CA is cached so we have to verify the leaf and message -- this is the usual case
-        leaf_key = parse_cert(leaf_cert, b"leaf")
+        leaf_key = prepare_public_key(parse_cert(leaf_cert, b"leaf"))
         must_verify(verify, leaf_cert, leaf_sig, cached_ca_pub, "Leaf certificate")
         must_verify(verify, message, msg_sig, leaf_key, "Message")
 

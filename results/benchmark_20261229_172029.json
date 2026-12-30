@@ -1,0 +1,480 @@
+{
+  "environment": {
+    "date": "2026-12-29T17:20:29",
+    "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "device_model": null,
+    "cpu_count_logical": 8,
+    "cpu_governor": null,
+    "jetson_power_mode": null,
+    "python": "3.15.0",
+    "cryptography": "50.0.2",
+    "liboqs": "0.16.0",
+    "liboqs_python": "0.16.0.2",
+    "cpu_affinity": null,
+    "settings": {
+      "iters": 10000,
+      "warmup": 1000,
+      "throughput_seconds": 10,
+      "cpm_bytes": 1120,
+      "cert_metadata_bytes": 100,
+      "rate_hz": 10,
+      "seconds_in_range": 60,
+      "pseudonym_lifetime_s": 300
+    }
+  },
+  "results": {
+    "ECDSA-P256": {
+      "latency": {
+        "sign": {
+          "median_us": 20.666,
+          "p99_us": 29.208,
+          "mean_us": 20.961864300000002
+        },
+        "verify": {
+          "median_us": 69.708,
+          "p99_us": 85.834,
+          "mean_us": 70.585493
+        },
+        "verify-2": {
+          "median_us": 139.083,
+          "p99_us": 152.458,
+          "mean_us": 140.1906079
+        },
+        "verify-3": {
+          "median_us": 208.25,
+          "p99_us": 236.834,
+          "mean_us": 209.6457279
+        }
+      },
+      "throughput": {
+        "verify": {
+          "single_core_per_s": 14085.293009496867,
+          "all_core_per_s": 72833.48166315438
+        },
+        "verify-2": {
+          "single_core_per_s": 7115.195346855751,
+          "all_core_per_s": 36941.65164866697
+        }
+      },
+      "sizes": {
+        "public_key_bytes": 65,
+        "signature_bytes": 71,
+        "certificate_bytes": 240,
+        "message_bytes": 1120,
+        "full_message_bytes": 1671
+      },
+      "V_over_R": {
+        "single_core_per_s": [
+          {
+            "N": 25,
+            "R_msg_per_sec": 250,
+            "events_per_sec": 0.5,
+            "V_over_R": 56.23100342940682
+          },
+          {
+            "N": 50,
+            "R_msg_per_sec": 500,
+            "events_per_sec": 1.0,
+            "V_over_R": 28.11550171470341
+          },
+          {
+            "N": 100,
+            "R_msg_per_sec": 1000,
+            "events_per_sec": 2.0,
+            "V_over_R": 14.057750857351705
+          },
+          {
+            "N": 200,
+            "R_msg_per_sec": 2000,
+            "events_per_sec": 4.0,
+            "V_over_R": 7.028875428675852
+          },
+          {
+            "N": 400,
+            "R_msg_per_sec": 4000,
+            "events_per_sec": 8.0,
+            "V_over_R": 3.514437714337926
+          }
+        ],
+        "all_core_per_s": [
+          {
+            "N": 25,
+            "R_msg_per_sec": 250,
+            "events_per_sec": 0.5,
+            "V_over_R": 290.76891518120664
+          },
+          {
+            "N": 50,
+            "R_msg_per_sec": 500,
+            "events_per_sec": 1.0,
+            "V_over_R": 145.38445759060332
+          },
+          {
+            "N": 100,
+            "R_msg_per_sec": 1000,
+            "events_per_sec": 2.0,
+            "V_over_R": 72.69222879530166
+          },
+          {
+            "N": 200,
+            "R_msg_per_sec": 2000,
+            "events_per_sec": 4.0,
+            "V_over_R": 36.34611439765083
+          },
+          {
+            "N": 400,
+            "R_msg_per_sec": 4000,
+            "events_per_sec": 8.0,
+            "V_over_R": 18.173057198825415
+          }
+        ]
+      }
+    },
+    "ML-DSA-44": {
+      "latency": {
+        "sign": {
+          "median_us": 61.708,
+          "p99_us": 223.166,
+          "mean_us": 75.4270665
+        },
+        "verify": {
+          "median_us": 31.875,
+          "p99_us": 37.25,
+          "mean_us": 32.1421382
+        },
+        "verify-2": {
+          "median_us": 64.375,
+          "p99_us": 67.041,
+          "mean_us": 64.5305483
+        },
+        "verify-3": {
+          "median_us": 96.916,
+          "p99_us": 101.583,
+          "mean_us": 97.17419629999999
+        }
+      },
+      "throughput": {
+        "verify": {
+          "single_core_per_s": 31249.16041985399,
+          "all_core_per_s": 160660.62823868718
+        },
+        "verify-2": {
+          "single_core_per_s": 15400.382314904151,
+          "all_core_per_s": 77381.53371190229
+        }
+      },
+      "sizes": {
+        "public_key_bytes": 1312,
+        "signature_bytes": 2420,
+        "certificate_bytes": 3837,
+        "message_bytes": 1120,
+        "full_message_bytes": 11214
+      },
+      "V_over_R": {
+        "single_core_per_s": [
+          {
+            "N": 25,
+            "R_msg_per_sec": 250,
+            "events_per_sec": 0.5,
+            "V_over_R": 124.73989805776723
+          },
+          {
+            "N": 50,
+            "R_msg_per_sec": 500,
+            "events_per_sec": 1.0,
+            "V_over_R": 62.36994902888362
+          },
+          {
+            "N": 100,
+            "R_msg_per_sec": 1000,
+            "events_per_sec": 2.0,
+            "V_over_R": 31.18497451444181
+          },
+          {
+            "N": 200,
+            "R_msg_per_sec": 2000,
+            "events_per_sec": 4.0,
+            "V_over_R": 15.592487257220904
+          },
+          {
+            "N": 400,
+            "R_msg_per_sec": 4000,
+            "events_per_sec": 8.0,
+            "V_over_R": 7.796243628610452
+          }
+        ],
+        "all_core_per_s": [
+          {
+            "N": 25,
+            "R_msg_per_sec": 250,
+            "events_per_sec": 0.5,
+            "V_over_R": 641.2622420732513
+          },
+          {
+            "N": 50,
+            "R_msg_per_sec": 500,
+            "events_per_sec": 1.0,
+            "V_over_R": 320.63112103662564
+          },
+          {
+            "N": 100,
+            "R_msg_per_sec": 1000,
+            "events_per_sec": 2.0,
+            "V_over_R": 160.31556051831282
+          },
+          {
+            "N": 200,
+            "R_msg_per_sec": 2000,
+            "events_per_sec": 4.0,
+            "V_over_R": 80.15778025915641
+          },
+          {
+            "N": 400,
+            "R_msg_per_sec": 4000,
+            "events_per_sec": 8.0,
+            "V_over_R": 40.078890129578205
+          }
+        ]
+      }
+    },
+    "ML-DSA-65": {
+      "latency": {
+        "sign": {
+          "median_us": 98.916,
+          "p99_us": 324.125,
+          "mean_us": 115.0557399
+        },
+        "verify": {
+          "median_us": 51.833,
+          "p99_us": 55.375,
+          "mean_us": 51.997862399999995
+        },
+        "verify-2": {
+          "median_us": 105.5,
+          "p99_us": 111.708,
+          "mean_us": 105.87848170000001
+        },
+        "verify-3": {
+          "median_us": 159.167,
+          "p99_us": 166.709,
+          "mean_us": 159.71363250000002
+        }
+      },
+      "throughput": {
+        "verify": {
+          "single_core_per_s": 19263.11259368987,
+          "all_core_per_s": 95571.51479675202
+        },
+        "verify-2": {
+          "single_core_per_s": 9342.574852620572,
+          "all_core_per_s": 47057.48227346325
+        }
+      },
+      "sizes": {
+        "public_key_bytes": 1952,
+        "signature_bytes": 3309,
+        "certificate_bytes": 5366,
+        "message_bytes": 1120,
+        "full_message_bytes": 15161
+      },
+      "V_over_R": {
+        "single_core_per_s": [
+          {
+            "N": 25,
+            "R_msg_per_sec": 250,
+            "events_per_sec": 0.5,
+            "V_over_R": 76.88915881671406
+          },
+          {
+            "N": 50,
+            "R_msg_per_sec": 500,
+            "events_per_sec": 1.0,
+            "V_over_R": 38.44457940835703
+          },
+          {
+            "N": 100,
+            "R_msg_per_sec": 1000,
+            "events_per_sec": 2.0,
+            "V_over_R": 19.222289704178515
+          },
+          {
+            "N": 200,
+            "R_msg_per_sec": 2000,
+            "events_per_sec": 4.0,
+            "V_over_R": 9.611144852089257
+          },
+          {
+            "N": 400,
+            "R_msg_per_sec": 4000,
+            "events_per_sec": 8.0,
+            "V_over_R": 4.805572426044629
+          }
+        ],
+        "all_core_per_s": [
+          {
+            "N": 25,
+            "R_msg_per_sec": 250,
+            "events_per_sec": 0.5,
+            "V_over_R": 381.4994435196855
+          },
+          {
+            "N": 50,
+            "R_msg_per_sec": 500,
+            "events_per_sec": 1.0,
+            "V_over_R": 190.74972175984274
+          },
+          {
+            "N": 100,
+            "R_msg_per_sec": 1000,
+            "events_per_sec": 2.0,
+            "V_over_R": 95.37486087992137
+          },
+          {
+            "N": 200,
+            "R_msg_per_sec": 2000,
+            "events_per_sec": 4.0,
+            "V_over_R": 47.687430439960686
+          },
+          {
+            "N": 400,
+            "R_msg_per_sec": 4000,
+            "events_per_sec": 8.0,
+            "V_over_R": 23.843715219980343
+          }
+        ]
+      }
+    },
+    "Falcon-512": {
+      "latency": {
+        "sign": {
+          "median_us": 159.042,
+          "p99_us": 172.708,
+          "mean_us": 159.5644504
+        },
+        "verify": {
+          "median_us": 27.708,
+          "p99_us": 28.458,
+          "mean_us": 27.719825
+        },
+        "verify-2": {
+          "median_us": 55.292,
+          "p99_us": 62.917,
+          "mean_us": 55.6208786
+        },
+        "verify-3": {
+          "median_us": 82.833,
+          "p99_us": 97.5,
+          "mean_us": 83.43993060000001
+        }
+      },
+      "throughput": {
+        "verify": {
+          "single_core_per_s": 31904.988198350176,
+          "all_core_per_s": 165652.9792404079
+        },
+        "verify-2": {
+          "single_core_per_s": 17672.376363068066,
+          "all_core_per_s": 83367.13172316467
+        }
+      },
+      "sizes": {
+        "public_key_bytes": 897,
+        "signature_bytes": 658,
+        "certificate_bytes": 1654,
+        "message_bytes": 1120,
+        "full_message_bytes": 5086
+      },
+      "V_over_R": {
+        "single_core_per_s": [
+          {
+            "N": 25,
+            "R_msg_per_sec": 250,
+            "events_per_sec": 0.5,
+            "V_over_R": 127.41472354013102
+          },
+          {
+            "N": 50,
+            "R_msg_per_sec": 500,
+            "events_per_sec": 1.0,
+            "V_over_R": 63.70736177006551
+          },
+          {
+            "N": 100,
+            "R_msg_per_sec": 1000,
+            "events_per_sec": 2.0,
+            "V_over_R": 31.853680885032755
+          },
+          {
+            "N": 200,
+            "R_msg_per_sec": 2000,
+            "events_per_sec": 4.0,
+            "V_over_R": 15.926840442516378
+          },
+          {
+            "N": 400,
+            "R_msg_per_sec": 4000,
+            "events_per_sec": 8.0,
+            "V_over_R": 7.963420221258189
+          }
+        ],
+        "all_core_per_s": [
+          {
+            "N": 25,
+            "R_msg_per_sec": 250,
+            "events_per_sec": 0.5,
+            "V_over_R": 661.3064585325309
+          },
+          {
+            "N": 50,
+            "R_msg_per_sec": 500,
+            "events_per_sec": 1.0,
+            "V_over_R": 330.65322926626544
+          },
+          {
+            "N": 100,
+            "R_msg_per_sec": 1000,
+            "events_per_sec": 2.0,
+            "V_over_R": 165.32661463313272
+          },
+          {
+            "N": 200,
+            "R_msg_per_sec": 2000,
+            "events_per_sec": 4.0,
+            "V_over_R": 82.66330731656636
+          },
+          {
+            "N": 400,
+            "R_msg_per_sec": 4000,
+            "events_per_sec": 8.0,
+            "V_over_R": 41.33165365828318
+          }
+        ]
+      }
+    },
+    "ML-KEM-768": {
+      "latency": {
+        "keygen": {
+          "median_us": 14.583,
+          "p99_us": 16.25,
+          "mean_us": 14.845298199999998
+        },
+        "encap": {
+          "median_us": 16.292,
+          "p99_us": 38.583,
+          "mean_us": 16.9085771
+        },
+        "decap": {
+          "median_us": 17.709,
+          "p99_us": 18.875,
+          "mean_us": 18.088829
+        }
+      },
+      "sizes": {
+        "public_key_bytes": 1184,
+        "ciphertext_bytes": 1088,
+        "shared_secret_bytes": 32
+      }
+    }
+  }
+}
