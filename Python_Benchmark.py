@@ -17,7 +17,6 @@ The code measures:
 3) the byte size of certificates, signatures, and keys.
 """
 
-from shutil import which
 import gc, json, math, multiprocessing, os, platform, random, statistics
 import subprocess, time
 from contextlib import ExitStack
@@ -175,13 +174,13 @@ def build_sig_ops(name, message, stack):
         "verify-2": chain_2,
         "verify-3": chain_3,
     }
-    cert_bytes = len(leaf_cert) + len(leaf_sig)
+    leaf_cert_total = len(leaf_cert) + len(leaf_sig)  # renamed so it doesn't shadow the global cert_bytes
     sizes = {
         "public_key_bytes": len(leaf_pub),
         "signature_bytes": len(msg_sig),
-        "certificate_bytes": cert_bytes,
+        "certificate_bytes": leaf_cert_total,
         "message_bytes": len(message),
-        "full_message_bytes": len(message) + len(msg_sig) + 2 * cert_bytes, #msg + sig + leaf & ca certs
+        "full_message_bytes": len(message) + len(msg_sig) + 2 * leaf_cert_total, #msg + sig + leaf & ca certs
     }
     return ops, sizes
 
@@ -311,6 +310,7 @@ def run_benchmarks(schemes=sig_schemes, iters=iters, warmup=warmup, seconds=thro
         vr = {
             which: [v_over_r(v["verify"][which], v["verify-2"][which], n) for n in N]
             for which in ("single_core_per_s", "all_core_per_s")
+            if v["verify"][which] is not None  # all-core is None when pinned to one core
         }
         results[name] = {"latency": latency, "throughput": v, "sizes": sizes, "V_over_R": vr}
 
@@ -334,8 +334,10 @@ def print_results(results):
     print("\nThroughput V (verifications per second)")
     for scheme, data in results.items():
         for op, rates in data.get("throughput", {}).items():
+            all_core = rates['all_core_per_s']
+            all_core_text = f"{all_core:>10.0f}" if all_core is not None else "   skipped"
             print(f"  {scheme:<12} {op:<8} 1 core: {rates['single_core_per_s']:>10.0f}   "
-                  f"all cores: {rates['all_core_per_s']:>10.0f}")
+                  f"all cores: {all_core_text}")
 
     print("\nV/R  (>= 1 keeps up)")
     for scheme, data in results.items():
