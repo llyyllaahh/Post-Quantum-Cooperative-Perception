@@ -139,7 +139,6 @@ def build_sig_ops(name, message, stack):
     root_pub, root_sign = new_signer()
     ca_pub, ca_sign = new_signer()
     leaf_pub, leaf_sign = new_signer()
-    root_pub = prepare_public_key(root_pub)
 
     ca_cert = make_cert(b"ca", ca_pub)
     leaf_cert = make_cert(b"leaf", leaf_pub)
@@ -148,13 +147,14 @@ def build_sig_ops(name, message, stack):
     msg_sig = leaf_sign(message) # leaf signs the CPM
 
     #keys we would already hold if the certificates were cached
+    root_key = prepare_public_key(root_pub)
     cached_ca_pub = prepare_public_key(parse_cert(ca_cert, b"ca"))
     cached_leaf_pub = prepare_public_key(parse_cert(leaf_cert, b"leaf"))
 
     def chain_3():
         # when nothing is cached so we have to verify the whole chain
         ca_key = prepare_public_key(parse_cert(ca_cert, b"ca"))
-        must_verify(verify, ca_cert, ca_sig, root_pub, "CA certificate")
+        must_verify(verify, ca_cert, ca_sig, root_key, "CA certificate")
         leaf_key = prepare_public_key(parse_cert(leaf_cert, b"leaf"))
         must_verify(verify, leaf_cert, leaf_sig, ca_key, "Leaf certificate")
         must_verify(verify, message, msg_sig, leaf_key, "Message")
